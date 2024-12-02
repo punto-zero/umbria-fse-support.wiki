@@ -1,20 +1,13 @@
-# Documentazione REST API
-
 Questa documentazione fornisce informazioni dettagliate su come interagire con le API FSE, tra cui autenticazione, endpoint disponibili, formati di richiesta/risposta e gestione degli errori.
 
 Le API sono strutturate tramite URL orientati alle risorse, ritornano risorse in formato JSON e usano i codici di risposta e i metodi secondo standard HTTP.
 
 > [!NOTE]
-> BASE URL
+> **TEST**
 >
-> `https://fse-api-test.regione.umbria.it`
-
-
-
-> [!NOTE]
-> REPOSITORY ID
+> Base URL: `https://fse-api-test.regione.umbria.it`
 >
-> `2.16.840.1.113883.2.9.2.100.4.5.2`
+> Repository ID: `2.16.840.1.113883.2.9.2.100.4.5.2`
 
 # Autenticazione
 Le API FSE usano il medesimo metodo di auntenticazione definito dalle specifiche nazionali [FSE2.0](https://github.com/ministero-salute/it-fse-support/tree/main/doc/integrazione-gateway#23-note-su-autenticazione-e-token-jwt)
