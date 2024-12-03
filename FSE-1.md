@@ -8,6 +8,8 @@ POST /fse1/v1/repositories/{repositoryId}/documents
 ```
 
 **Body: multipart/form-data**
+<details>
+<summary>Dettaglio Body</summary>
 Il body è costruito inserendo due valori
 
 #### 1. requestBody
@@ -23,16 +25,16 @@ Sezione della multipart il cui valore è un json definito da questi parametri
 | author.person               | XCN          | SI               | XDSDocumentEntry.author                     | XDSDocumentEntry.author                       |
 | author.institution          | XON          | SI               | XDSDocumentEntry.author                     | XDSDocumentEntry.author                       |
 | author.role                 | string       | NO               | XDSDocumentEntry.author                     | XDSDocumentEntry.author                       |
-| author.specialties          | List<String> | NO               | XDSDocumentEntry.author                     | XDSDocumentEntry.author                       |
-| author.telecommunications   | List<XTN>    | NO               | XDSDocumentEntry.author                     | XDSDocumentEntry.author                       |
+| author.specialties          | List\<String\> | NO               | XDSDocumentEntry.author                     | XDSDocumentEntry.author                       |
+| author.telecommunications   | List\<XTN\>    | NO               | XDSDocumentEntry.author                     | XDSDocumentEntry.author                       |
 | creationTime                | DTM          | SI               | XDSDocumentEntry.creationTime               |                                               |
-| referenceIdList             | List<CXi>    | NO               | XDSDocumentEntry.referenceIdList            | XDSDocumentEntry.referenceIdList              |
+| referenceIdList             | List\<CXi\>    | NO               | XDSDocumentEntry.referenceIdList            | XDSDocumentEntry.referenceIdList              |
 | patientId                   | CX           | SI               | XDSDocumentEntry.patientId                  |                                               |
 | sourcePatientId             | CX           | SI               | XDSDocumentEntry.sourcePatientId            | XDSDocumentEntry.sourcePatientId              |
 | mimeType                    | string       | SI               | XDSDocumentEntry.mimeType                   | XDSDocumentEntry.mimeType                     |
-| isDigitallySigned           | boolean      | SI               |                                             | XDSDocumentEntry.mimeType                     |
+| isDigitallySigned           | boolean      | SI               |                                             | XDSDocumentEntry.Slot - documentSigned                     |
 | tipologiaStruttura          | string       | SI               | XDSDocumentEntry.healthcareFacilityTypeCode | XDSDocumentEntry.healthcareFacilityTypeCode   |
-| attiCliniciRegoleAccesso    | List<String> | NO               | XDSDocumentEntry.eventCodeList              | XDSDocumentEntry.eventCodeList                |
+| attiCliniciRegoleAccesso    | List\<String\> | NO               | XDSDocumentEntry.eventCodeList              | XDSDocumentEntry.eventCodeList                |
 | identificativoDoc           | EI           | SI               | XDSDocumentEntry.uniqueId                   | XDSDocumentEntry.uniqueId                     |
 | identificativoRep           | OID          | SI               | XDSDocumentEntry.repositoryUniqueId         | XDSDocumentEntry.repositoryUniqueId           |
 | tipoDocumentoLivAlto        | string       | SI               | XDSDocumentEntry.classCode                  | XDSDocumentEntry.classCode                    |
@@ -42,11 +44,11 @@ Sezione della multipart il cui valore è un json definito da questi parametri
 | conservazioneANorma         | string       | NO               |                                             | XDSDocumentEntry.Slot - Conservazione a norma |
 | tipoAttivitaClinica         | string       | SI               | XDSSubmissionSet.contentTypeCode            | XDSSubmissionSet.contentTypeCode              |
 | identificativoSottomissione | OID          | SI               | XDSSubmissionSet.uniqueId                   | XDSSubmissionSet.uniqueId                     |
-| descriptions                | List<String> | NO               |                                             | XDSDocumentEntry.Slot – description           |
-| administrativeRequest       | List<String> | NO               |                                             | XDSDocumentEntry.Slot – administrativeRequest |
+| descriptions                | List\<String\> | NO               |                                             | XDSDocumentEntry.Slot – description           |
+| administrativeRequest       | List\<String\> | NO               |                                             | XDSDocumentEntry.Slot – administrativeRequest |
 
 #### 2. file
-documento sanitario da pubblicare.
+Sezione della multipart contenente il documento sanitario da pubblicare.
 
 ### Esempio di chiamata
 ```
@@ -99,6 +101,6 @@ Content-Type: application/pdf
 < ../documento-sanitario.pdf
 --PublishFormBoundary--
 ```
-
+</details>
 
 
