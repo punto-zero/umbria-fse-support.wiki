@@ -1,1 +1,0 @@
-### Fascicolo Sanitario Elettronico - Regione Umbria
