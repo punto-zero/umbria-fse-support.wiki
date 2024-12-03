@@ -9,6 +9,12 @@ Le API sono strutturate tramite URL orientati alle risorse, ritornano risorse in
 >
 > Repository ID: `2.16.840.1.113883.2.9.2.100.4.5.2`
 
+> [!IMPORTANT]
+> I tipi di dato che vengono utilizzati seguono lo standard HL7 nel formato e le regole dell'Affinity domain Italia per la struttura. Per maggiori informazioni visitare:
+> * [HL7 tipi di dato](https://hl7-definition.caristix.com/v2/HL7v2.5.1/DataTypes)
+> * [Parametri GTW Nazionale](https://github.com/ministero-salute/it-fse-support/blob/main/doc/integrazione-gateway/README.md#13-drilldown-parametri-di-input)
+> * [Affinity Domain Italia 2.5](https://www.fascicolosanitario.gov.it/sites/default/files/public/media/Specifiche%20interoperabilit%C3%A0/AffinityDomainItalia_v2-5_v20231212.pdf)
+
 # Autenticazione
 Le API FSE usano il medesimo metodo di auntenticazione definito dalle specifiche nazionali [FSE2.0](https://github.com/ministero-salute/it-fse-support/tree/main/doc/integrazione-gateway#23-note-su-autenticazione-e-token-jwt)
 
