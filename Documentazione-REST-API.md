@@ -14,6 +14,45 @@ Le API sono strutturate tramite URL orientati alle risorse, ritornano risorse in
 > * [HL7 tipi di dato](https://hl7-definition.caristix.com/v2/HL7v2.5.1/DataTypes)
 > * [Parametri GTW Nazionale](https://github.com/ministero-salute/it-fse-support/blob/main/doc/integrazione-gateway/README.md#13-drilldown-parametri-di-input)
 > * [Affinity Domain Italia 2.5](https://www.fascicolosanitario.gov.it/sites/default/files/public/media/Specifiche%20interoperabilit%C3%A0/AffinityDomainItalia_v2-5_v20231212.pdf)
+>
+> Con l'eccezione dei seguenti valori che devono rispettare la specifica regionale
+
+<table>
+  <tr>
+   <td colspan="2" ><strong>IDENTIFICATIVO DOCUMENTO</strong></td>
+  </tr>
+  <tr>
+   <td><strong>PARAMETRO</strong></td>
+   <td><code>identificativoDoc</code></td>
+  </tr>
+  <tr>
+   <td><strong>DESCRIZIONE</strong></td>
+   <td>Da Affinity Domain, il metadato uniqueId deve essere strutturato nel seguente modo: 2.16.840.1.113883.2.9.2.[REGIONE].4.4^X, dove X rappresenta una specifica istanza di documento presente in regione. Per Regione Umbria il codice istanza X deve essere generato come UUID.
+</td>
+  </tr>
+  <tr>
+   <td><strong>ESEMPIO</strong></td>
+   <td>2.16.840.1.113883.2.9.2.100.4.4^9910967b-984d-4275-a7d2-0aeb7e0a37db</td>
+  </tr>
+</table>
+<table>
+  <tr>
+   <td colspan="2" ><strong>IDENTIFICATIVO SOTTOMISSIONE</strong></td>
+  </tr>
+  <tr>
+   <td><strong>PARAMETRO</strong></td>
+   <td><code>identificativoSottomissione</code></td>
+  </tr>
+  <tr>
+   <td><strong>DESCRIZIONE</strong></td>
+   <td>Metadato che rappresenta l’identificativo univoco dell’oggetto XDSSubmissionSet. Da Affinity Domain deve essere strutturato nel seguente modo: 2.16.840.1.113883.2.9.2.[REGIONE oppure INI].4.3.X, dove X rappresenta una specifica istanza di XDSSubmissionSet. Per Regione Umbria il codice istanza X deve essere generato secondo il formato: TIMESTAMP_MILLISECONDI.RANDOM_6_CIFRE Per ottenere un OID valido ciascuna porzione di OID (sezione tra due punti) può valere "0" ma se composto da più cifre non può iniziare con "0" quindi il numero random va generato tra 100000 e 999999.
+</td>
+  </tr>
+  <tr>
+   <td><strong>ESEMPIO</strong></td>
+   <td>2.16.840.1.113883.2.9.2.100.4.3.20240923082141123.123456</td>
+  </tr>
+</table>
 
 # Autenticazione
 Le API FSE usano il medesimo metodo di auntenticazione definito dalle specifiche nazionali [FSE2.0](https://github.com/ministero-salute/it-fse-support/tree/main/doc/integrazione-gateway#23-note-su-autenticazione-e-token-jwt)
