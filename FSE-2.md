@@ -35,7 +35,7 @@ PUT /fse2/v1/repositories/{repositoryId}/documents/{existingDocumentUniqueId}
 
 [Dettaglio](https://github.com/ministero-salute/it-fse-support/tree/main/doc/integrazione-gateway#6-servizio-di-sostituzione-documento)
 
-# Aggironamento Metadati
+# Aggiornamento Metadati
 Aggiorna i metadati di un documento esistente
 
 ```
