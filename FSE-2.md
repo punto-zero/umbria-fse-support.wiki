@@ -14,7 +14,7 @@ POST /fse2/v1/documents/validation
 Pubblica un nuovo documento in uno specifico repository.
 
 ```
-POST /fse2/v2/repositories/{repositoryId}/documents
+POST /fse2/v1/repositories/{repositoryId}/documents
 ```
 [Dettaglio](https://github.com/ministero-salute/it-fse-support/tree/main/doc/integrazione-gateway#4-servizio-di-creazione)
 
