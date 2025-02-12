@@ -13,7 +13,7 @@ Le API sono strutturate tramite URL orientati alle risorse, ritornano risorse in
 > I tipi di dato che vengono utilizzati seguono lo standard HL7 nel formato e le regole dell'Affinity domain Italia per la struttura. Per maggiori informazioni visitare:
 > * [HL7 tipi di dato](https://hl7-definition.caristix.com/v2/HL7v2.5.1/DataTypes)
 > * [Parametri GTW Nazionale](https://github.com/ministero-salute/it-fse-support/blob/main/doc/integrazione-gateway/README.md#13-drilldown-parametri-di-input)
-> * [Affinity Domain Italia 2.5](https://www.fascicolosanitario.gov.it/sites/default/files/public/media/Specifiche%20interoperabilit%C3%A0/AffinityDomainItalia_v2-5_v20231212.pdf)
+> * [Affinity Domain Italia 2.6](https://www.fascicolosanitario.gov.it/sites/default/files/public/media/Specifiche%20tecniche%20interoperabilita%CC%80%202.6%20-%20Affinity%20domain.pdf)
 >
 > Con l'eccezione dei seguenti valori che devono rispettare la specifica regionale
 
