@@ -84,28 +84,24 @@ FSE-JWT-Signature: {{signature-token}}
 [
     {
         "code": "C1",
-        "patientId": "PROVAX00X00X000Y%5E%5E%5E%262.16.840.1.113883.2.9.4.3.2%26ISO",
         "collectedAt": "2025-04-14",
         "status": "GRANTED",
         "disclosureId": "100^0201"
     },
     {
         "code": "C2",
-        "patientId": "PROVAX00X00X000Y%5E%5E%5E%262.16.840.1.113883.2.9.4.3.2%26ISO",
         "collectedAt": "2025-04-14",
         "status": "GRANTED",
         "disclosureId": "100^0201"
     },
     {
         "code": "C3",
-        "patientId": "PROVAX00X00X000Y%5E%5E%5E%262.16.840.1.113883.2.9.4.3.2%26ISO",
         "collectedAt": "2025-04-14",
         "status": "DENIED",
         "disclosureId": "100^0201"
     },
     {
         "code": "C4",
-        "patientId": "PROVAX00X00X000Y%5E%5E%5E%262.16.840.1.113883.2.9.4.3.2%26ISO",
         "collectedAt": "2025-04-14",
         "status": "DENIED",
         "disclosureId": "100^0201"
