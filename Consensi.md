@@ -74,6 +74,14 @@ PUT /fse/v1/patients/{patientId}/consents
 <details>
 <summary>Dettaglio</summary>
 
+**Body: application/json**
+| Parametri    | Obbligatorio | Formato           |
+|--------------|--------------|-------------------|
+| code         | SI           | string            |
+| collectedAt  | NO           | date              |
+| status       | SI           | [DENIED, GRANTED] |
+| disclosureId | SI           | string            |
+
 ### Esempio di chiamata
 ```
 PUT /fse/v1/patients/PROVAX00X00X000Y%5E%5E%5E%262.16.840.1.113883.2.9.4.3.2%26ISO/consents
