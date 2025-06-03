@@ -1,3 +1,8 @@
+> [!WARNING]
+> Le API FSE-1 sono deprecate in favore dell'interfaccia comune.
+> Per favore guardare le sezioni **Documenti Clinici** o **Metadati**.
+> Per poter eseguire la medesima richiesta, over richiesto aggiungere l'header `Fse-Version=1`
+
 L'attuale versione del Fascicolo Sanitario Elettronico.
 
 # Pubblicazione Documento
