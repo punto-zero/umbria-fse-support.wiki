@@ -1,3 +1,8 @@
+> [!WARNING]
+> Le API FSE-2 sono deprecate in favore dell'interfaccia comune.
+> Per favore guardare le sezioni **Documenti Clinici** o **Metadati**.
+> Per poter eseguire la medesima richiesta, over richiesto aggiungere l'header `Fse-Version=2`
+
 La nuova versione del Fascicolo Sanitario Elettronico.
 
 Il formato delle richieste e delle risposte segue quello definito dal [Gateway Nazionale](https://github.com/ministero-salute/it-fse-support/tree/main/doc/integrazione-gateway)
