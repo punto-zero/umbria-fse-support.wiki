@@ -1,4 +1,4 @@
-Questa sezione copre tutti gli endpoint per la gestione dei documenti clinici da parte di un Clincal Data Repository.
+Questa sezione copre tutti gli endpoint relativi alla creazione, al recupero e alla sostituzione dei documenti sanitari.
 
 # Validazione Documento
 Valida se il documento sanitario da inviare è conforme alle specifiche Nazionali.
@@ -6,21 +6,37 @@ Valida se il documento sanitario da inviare è conforme alle specifiche Nazional
 ```
 POST /fse/v1/documents/validation
 ```
+
+## Request
+
+#### Parametri Header
+* `Fse-Version`: 2
+
 [Dettaglio](https://github.com/ministero-salute/it-fse-support/tree/main/doc/integrazione-gateway#3-servizio-di-validazione)
 
-Indicizza un nuovo documento.
-# Pubblicazione Documento
+***
 
+# Pubblicazione Documento
+Pubblica un nuovo documento. `Il nuovo documento non viene registrato nel repository.`
 ```
 POST /fse/v1/documents
 ```
-```
-# Validazione e Indicizzazione contestuale
 
-POST /fse/v1/documents/validate-and-create  # Valido solo per Fse-Version=2
+Valida e Pubblica un nuovo documento. `Il nuovo documento non viene registrato nel repository.`
+```
+POST /fse/v1/documents/validate-and-create
+```
+
+Pubblica un nuovo documento in uno specifico repository.
+```
+POST /fse/v1/repositories/{repositoryId}/documents
 ```
 
 ## Request
+
+#### Parametri Path
+* `repositoryId`: OID del repository dove il documento verrà pubblicato
+
 #### Parametri Header
 * `Fse-Version`: 1/2
 
@@ -69,7 +85,7 @@ JSON definito da questi parametri
 | identificativoSottomissione | OID            | SI               | XDSSubmissionSet.uniqueId                   | XDSSubmissionSet.uniqueId                     |
 | descriptions                | List\<String\> | NO               |                                             | XDSDocumentEntry.Slot – description           |
 | administrativeRequest       | List\<String\> | SI               |                                             | XDSDocumentEntry.Slot – administrativeRequest |
-| workflowInstanceId          | CXi            | NO               |                                             |  |
+| workflowInstanceId          | CXi            | NO               |                                             |                                               |
 
 ### Esempio di chiamata
 
@@ -106,7 +122,8 @@ Content-Type: application/json
   "tipoAttivitaClinica": "ERP",
   "identificativoSottomissione": "2.16.840.1.113883.2.9.2.100.4.3.20241212198723",
   "descriptions": [ "019655^Bentelan^2.16.840.1.113883.2.9.6.1.5" ],
-  "administrativeRequest": ["SSN"]
+  "administrativeRequest": ["SSN"],
+  "hash": "ABC1234GRTGHAS"
 }
 
 --PublishFormBoundary
@@ -124,23 +141,33 @@ Media Type: `application/json`
 
 * **HTTP 201** - La richiesta è stata soddisfatta.
 
-# Sostituzione Documento
-Sostituisce un documento esistente con quello della richiesta.
+***
 
+# Sostituzione Documento
+
+Sostituisce un documento esistente con quello della richiesta.
+`Il nuovo documento non viene registrato nel repository.`
 ```
 PUT /fse/v1/documents/{documentId}
 ```
-```
-# Validazione e Sostituzione contestuale, valido solo per Fse-Version=2
 
-PUT /fse/v1/documents/validate-and-replace/{documentId}
+Valida e Sostituisce un documento esistente con quello della richiesta.
+`Il nuovo documento non viene registrato nel repository.`
+```
+POST /fse/v1/documents/{documentId}/validate-and-replace
+```
+
+Sostituisce un documento esistente con quello della richiesta.
+```
+PUT /fse/v1/repositories/{repositoryId}/documents/{documentId}
 ```
 
 ## Request
-### Parametri Path
+#### Parametri Path
+* `repositoryId`: OID del repository dove il documento esistente è presente
 * `documentId`: Unique ID del documento da sostituire
 
-### Parametri Header
+#### Parametri Header
 * `Fse-Version`: 1/2
 
 ### Body
@@ -243,20 +270,88 @@ Media Type: `application/json`
 
 * **HTTP 204** - La richiesta è stata soddisfatta.
 
+***
+
+# Cancellazione Documento
+Elimina il documento e il relativo indice.
+
+```
+DELETE /fse/v1/repositories/{repository}/documents/{documentId}
+```
+
+## Request
+#### Parametri Path
+* `repositoryId`: OID del repository dove il documento è presente
+* `documentId`: Unique ID del documento
+
+#### Parametri Header
+* `Fse-Version`: 1/2
+
+<details>
+<summary>Dettaglio</summary>
+
+### Esempio di chiamata
+
+```
+DELETE {{base-url}}/fse/v1/repositories/2.16.840.1.113883.2.9.2.100.4.5.2/documents/2.16.840.1.113883.2.9.2.100.4.4^test
+Authorization: Bearer {{updateToken.authorization}}
+FSE-JWT-Signature: {{updateToken.signature}}
+Fse-Version: 2
+```
+
+</details>
+
+## Response
+* **HTTP 204** - La richiesta è stata soddisfatta.
+* **HTTP 404** - Il documento non esiste.
+
+***
+
+# Download Documento
+Ritorna lo stream di byte del documento scelto.
+
+> [!IMPORTANT]
+> Per poter effettuare il download del documento va prima effettuata una lettura dei suoi metadati
+
+```
+GET /fse/v1/repositories/{repositoryId}/documents/{documentId}
+```
+
+## Request
+
+#### Parametri Path
+* `repositoryId`: OID del repository dove il documento verrà recuperato
+* `documentId`: Unique ID del documento da scaricare
+
+#### Parametri Query
+* `format=PDF`: se presente viene forzata la conversione del documento nel formato PDF
+
+<details>
+<summary>Dettaglio</summary>
+
+### Esempio di chiamata
+
+```
+GET {{base-url}}/fse/v1/repositories/2.16.840.1.113883.2.9.2.100.4.5.2/documents/2.16.840.1.113883.2.9.2.100.4.4^test
+FSE-JWT-Signature: {{signature-token}}
+Authorization: Bearer {{auth-token}}
+```
+
+</details>
+
+## Response
+Media Type: `application/octet-stream`
+
+* **HTTP 200** - La richiesta è stata soddisfatta.
+* **HTTP 502** - La conversione del documento nel formato richiesto è fallita.
+
+***
+
 # Recupero Stato per WorkflowInstanceId
 Recupera lo stato di una operazione eseguita su un documento in base al `WorkflowInstanceId`
 
 ```
-GET /fse/v1/status/{workflowInstanceId}
+GET /fse/v1/workflows/{workflowInstanceId}/status
 ```
 
 [Dettaglio](https://github.com/ministero-salute/it-fse-support/tree/main/doc/integrazione-gateway#10-servizio-di-recupero-stato-transazione-per-workflowinstanceid)
-
-# Recupero Stato per TraceId
-Recupera lo stato di una operazione in base al `TraceId`
-
-```
-GET /fse/v1/status/search/{traceId}
-```
-
-[Dettaglio](https://github.com/ministero-salute/it-fse-support/tree/main/doc/integrazione-gateway#11-servizio-di-recupero-stato-transazione-per-traceid)
