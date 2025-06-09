@@ -6,7 +6,7 @@ Aggiorna i metadati di un documento pubblicato.
 L'aggiornamento causa l'incremento di versione dei metadati.
 
 ```
-PUT /fse/v1/documents/{documentId}/metadata
+PATCH /fse/v1/documents/{documentId}/metadata
 ```
 
 ## Request
@@ -63,6 +63,8 @@ Media Type: `application/json`
 
 * **HTTP 204** - La richiesta è stata soddisfatta.
 
+***
+
 # Cancellazione Metadati
 Elimina i metadati di un documento pubblicato.
 
@@ -72,10 +74,10 @@ DELETE /fse/v1/documents/{documentId}/metadata
 
 ## Request
 #### Parametri Path
-* `documentId`: Unique ID del documento di cui elimianare i metadati
+* `documentId`: Unique ID del documento di cui elimianare l'indice
 
 #### Parametri Header
-* `Fse-Version`: 1/2
+* `Fse-Version`: 1
 
 <details>
 <summary>Dettaglio</summary>
@@ -95,6 +97,8 @@ Fse-Version: 2
 * **HTTP 204** - La richiesta è stata soddisfatta.
 * **HTTP 404** - Se i metadati del documento non sono stati trovati
 
+***
+
 # Query Metadati
 Recupera i metadati dei documenti. L'endpoint è paginato tramite cursori.
 
@@ -105,11 +109,15 @@ Query implementate:
 * **GetDocuments:** 5c4f972b-d56b-40ac-a5fc-c8ca9b40b9d4
 
 ```
-GET /fse1/v1/documents/metadata
+GET /fse/v1/documents/metadata
 ```
 
 ## Request
-### Parametri Query
+
+#### Parametri Header
+* `Fse-Version`: 1
+
+#### Parametri Query
 * Filtro IHE ITI-18 della query selezionata. Se il filtro consente più valori, allora questi vanno separati dal carattere pipe `|`
 
 <details>
