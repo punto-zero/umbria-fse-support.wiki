@@ -77,7 +77,7 @@ DELETE /fse/v1/documents/{documentId}/metadata
 * `documentId`: Unique ID del documento di cui elimianare l'indice
 
 #### Parametri Header
-* `Fse-Version`: 1
+* `Fse-Version`: 1/2
 
 <details>
 <summary>Dettaglio</summary>
