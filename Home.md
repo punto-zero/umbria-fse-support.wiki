@@ -5,7 +5,7 @@ Le API sono strutturate tramite URL orientati alle risorse, ritornano risorse in
 > [!NOTE]
 > **TEST**
 >
-> Base URL: `https://fse-api-test.regione.umbria.it`
+> Base URL: `https://api-salute-test.regione.umbria.it`
 >
 > Repository ID: `2.16.840.1.113883.2.9.2.100.4.5.2`
 
