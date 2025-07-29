@@ -106,7 +106,7 @@ Content-Type: application/json
   "typeCode": "11502-2",
   "author": {
     "person": "GTWGWY82B42G920M^Test^Matteo^^^^^^&2.16.840.1.113883.2.9.4.3.2&ISO",
-    "institution": "AUSL UMBRIA N.1^^^^^&2.16.840.1.113883.2.9.4.1.3&ISO^^^^100201",
+    "institution": "AUSL UMBRIA N.1^^^^^&2.16.840.1.113883.2.9.4.1.1&ISO^^^^100201",
     "role": "AAS"
   },
   "creationTime": "20240221100200",
@@ -236,7 +236,7 @@ Content-Type: application/json
   "typeCode": "11502-2",
   "author": {
     "person": "GTWGWY82B42G920M^Test^Matteo^^^^^^&2.16.840.1.113883.2.9.4.3.2&ISO",
-    "institution": "AUSL UMBRIA N.1^^^^^&2.16.840.1.113883.2.9.4.1.3&ISO^^^^100201",
+    "institution": "AUSL UMBRIA N.1^^^^^&2.16.840.1.113883.2.9.4.1.1&ISO^^^^100201",
     "role": "AAS"
   },
   "creationTime": "20240221100200",
