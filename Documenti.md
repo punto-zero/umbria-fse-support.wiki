@@ -54,38 +54,38 @@ POST /fse/v1/repositories/{repositoryId}/documents
 ### requestBody
 JSON definito da questi parametri
 
-| **Parametri**               | **Formato**    | **Obbligatorio** | **IHE**                                     | **Affinity Domain**                           |
-|-----------------------------|----------------|------------------|---------------------------------------------|-----------------------------------------------|
-| title                       | string         | NO               | XDSDocumentEntry.title                      | XDSDocumentEntry.title                        |
-| formatCode                  | string         | SI               | XDSDocumentEntry.formatCode                 | XDSDocumentEntry.formatCode                   |
-| confidentialityCode         | string         | SI               | XDSDocumentEntry.confidentialityCode        | XDSDocumentEntry.confidentialityCode          |
-| typeCode                    | string         | SI               | XDSDocumentEntry.typeCode                   | XDSDocumentEntry.typeCode                     |
-| language                    | string         | NO               | XDSDocumentEntry.languageCode               | XDSDocumentEntry.languageCode                 |
-| author.person               | XCN            | SI               | XDSDocumentEntry.author                     | XDSDocumentEntry.author                       |
-| author.institution          | XON            | SI               | XDSDocumentEntry.author                     | XDSDocumentEntry.author                       |
-| author.role                 | string         | SI               | XDSDocumentEntry.author                     | XDSDocumentEntry.author                       |
-| author.specialties          | List\<String\> | NO               | XDSDocumentEntry.author                     | XDSDocumentEntry.author                       |
-| author.telecommunications   | List\<XTN\>    | NO               | XDSDocumentEntry.author                     | XDSDocumentEntry.author                       |
-| creationTime                | DTM            | SI               | XDSDocumentEntry.creationTime               |                                               |
-| referenceIdList             | List\<CXi\>    | NO               | XDSDocumentEntry.referenceIdList            | XDSDocumentEntry.referenceIdList              |
-| patientId                   | CX             | SI               | XDSDocumentEntry.patientId                  |                                               |
-| sourcePatientId             | CX             | SI               | XDSDocumentEntry.sourcePatientId            | XDSDocumentEntry.sourcePatientId              |
-| mimeType                    | string         | SI               | XDSDocumentEntry.mimeType                   | XDSDocumentEntry.mimeType                     |
-| isDigitallySigned           | boolean        | SI               |                                             | XDSDocumentEntry.Slot - documentSigned        |
-| tipologiaStruttura          | string         | SI               | XDSDocumentEntry.healthcareFacilityTypeCode | XDSDocumentEntry.healthcareFacilityTypeCode   |
-| attiCliniciRegoleAccesso    | List\<String\> | NO               | XDSDocumentEntry.eventCodeList              | XDSDocumentEntry.eventCodeList                |
-| identificativoDoc           | EI             | SI               | XDSDocumentEntry.uniqueId                   | XDSDocumentEntry.uniqueId                     |
-| identificativoRep           | OID            | SI               | XDSDocumentEntry.repositoryUniqueId         | XDSDocumentEntry.repositoryUniqueId           |
-| tipoDocumentoLivAlto        | string         | SI               | XDSDocumentEntry.classCode                  | XDSDocumentEntry.classCode                    |
-| assettoOrganizzativo        | string         | SI               | XDSDocumentEntry.practiceSettingCode        | XDSDocumentEntry.practiceSettingCode          |
-| dataInizioPrestazione       | DTM            | NO               | XDSDocumentEntry.serviceStartTime           |                                               |
-| dataFinePrestazione         | DTM            | NO               | XDSDocumentEntry.serviceStopTime            |                                               |
-| conservazioneANorma         | string         | NO               |                                             | XDSDocumentEntry.Slot - Conservazione a norma |
-| tipoAttivitaClinica         | string         | SI               | XDSSubmissionSet.contentTypeCode            | XDSSubmissionSet.contentTypeCode              |
-| identificativoSottomissione | OID            | SI               | XDSSubmissionSet.uniqueId                   | XDSSubmissionSet.uniqueId                     |
-| descriptions                | List\<String\> | NO               |                                             | XDSDocumentEntry.Slot – description           |
-| administrativeRequest       | List\<String\> | SI               |                                             | XDSDocumentEntry.Slot – administrativeRequest |
-| workflowInstanceId          | CXi            | NO               |                                             |                                               |
+| **Parametri**               | **Formato**    | **Obbligatorio** | **IHE**                                        | **Affinity Domain**                            | **Note**                         |
+|-----------------------------|----------------|------------------|------------------------------------------------|------------------------------------------------|----------------------------------|
+| title                       | string         | NO               | XDSDocumentEntry.title                         | XDSDocumentEntry.title                         |                                  |
+| formatCode                  | string         | SI               | XDSDocumentEntry.formatCode                    | XDSDocumentEntry.formatCode                    |                                  |
+| confidentialityCode         | string         | SI               | XDSDocumentEntry.confidentialityCode           | XDSDocumentEntry.confidentialityCode           |                                  |
+| typeCode                    | string         | SI               | XDSDocumentEntry.typeCode                      | XDSDocumentEntry.typeCode                      |                                  |
+| language                    | string         | NO               | XDSDocumentEntry.languageCode                  | XDSDocumentEntry.languageCode                  |                                  |
+| author.person               | XCN            | SI               | XDSDocumentEntry.author.authorPerson           | XDSDocumentEntry.author.authorPerson           |Compilare sempre cognome e nome   |
+| author.institution          | XON            | SI               | XDSDocumentEntry.author.authorInstitution      | XDSDocumentEntry.author.authorInstitution      |                                  |
+| author.role                 | string         | SI               | XDSDocumentEntry.author.authorRole             | XDSDocumentEntry.author.authorRole             |                                  |
+| author.specialties          | List\<String\> | NO               | XDSDocumentEntry.author.authorSpecialty        | XDSDocumentEntry.author.authorSpecialty        |                                  |
+| author.telecommunications   | List\<XTN\>    | NO               | XDSDocumentEntry.author.authorTelecommunication| XDSDocumentEntry.author.authorTelecommunication|                                  |
+| creationTime                | DTM            | SI               | XDSDocumentEntry.creationTime                  |                                                |                                  |
+| referenceIdList             | List\<CXi\>    | NO               | XDSDocumentEntry.referenceIdList               | XDSDocumentEntry.referenceIdList               |                                  |
+| patientId                   | CX             | SI               | XDSDocumentEntry.patientId                     | XDSDocumentEntry.patientId                     |                                  |
+| sourcePatientId             | CX             | SI               | XDSDocumentEntry.sourcePatientId               | XDSDocumentEntry.sourcePatientId               |                                  |
+| mimeType                    | string         | SI               | XDSDocumentEntry.mimeType                      | XDSDocumentEntry.mimeType                      |                                  |
+| isDigitallySigned           | boolean        | SI               |                                                | XDSDocumentEntry.Slot - documentSigned         |                                  |
+| tipologiaStruttura          | string         | SI               | XDSDocumentEntry.healthcareFacilityTypeCode    | XDSDocumentEntry.healthcareFacilityTypeCode    |                                  |
+| attiCliniciRegoleAccesso    | List\<String\> | NO               | XDSDocumentEntry.eventCodeList                 | XDSDocumentEntry.eventCodeList                 |                                  |
+| identificativoDoc           | EI             | SI               | XDSDocumentEntry.uniqueId                      | XDSDocumentEntry.uniqueId                      |                                  |
+| identificativoRep           | OID            | SI               | XDSDocumentEntry.repositoryUniqueId            | XDSDocumentEntry.repositoryUniqueId            |                                  |
+| tipoDocumentoLivAlto        | string         | SI               | XDSDocumentEntry.classCode                     | XDSDocumentEntry.classCode                     |                                  |
+| assettoOrganizzativo        | string         | SI               | XDSDocumentEntry.practiceSettingCode           | XDSDocumentEntry.practiceSettingCode           |                                  |
+| dataInizioPrestazione       | DTM            | NO               | XDSDocumentEntry.serviceStartTime              |                                                |                                  |
+| dataFinePrestazione         | DTM            | NO               | XDSDocumentEntry.serviceStopTime               |                                                |                                  |
+| conservazioneANorma         | string         | NO               |                                                | XDSDocumentEntry.Slot - Conservazione a norma  |                                  |
+| tipoAttivitaClinica         | string         | SI               | XDSSubmissionSet.contentTypeCode               | XDSSubmissionSet.contentTypeCode               |                                  |
+| identificativoSottomissione | OID            | SI               | XDSSubmissionSet.uniqueId                      | XDSSubmissionSet.uniqueId                      |                                  |
+| descriptions                | List\<String\> | NO               |                                                | XDSDocumentEntry.Slot – description            |                                  |
+| administrativeRequest       | List\<String\> | SI               |                                                | XDSDocumentEntry.Slot – administrativeRequest  |                                  |
+| workflowInstanceId          | CXi            | NO               |                                                |                                                |                                  |
 
 ### Esempio di chiamata
 
@@ -112,7 +112,7 @@ Content-Type: application/json
   "creationTime": "20240221100200",
   "patientId": "PROVAX00X00X000Y^^^&2.16.840.1.113883.2.9.4.3.2&ISO",
   "sourcePatientId": "PROVAX00X00X000Y^^^&2.16.840.1.113883.2.9.4.3.2&ISO",
-  "mimeType": "application/pdf+text/x-cda-r2+xml 2",
+  "mimeType": "application/pdf+text/x-cda-r2+xml",
   "isDigitallySigned": "false",
   "tipologiaStruttura": "Territorio",
   "identificativoDoc": "2.16.840.1.113883.2.9.2.100.4.4^test",
@@ -184,38 +184,38 @@ PUT /fse/v1/repositories/{repositoryId}/documents/{documentId}
 ### requestBody
 JSON definito da questi parametri
 
-| **Parametri**               | **Formato**    | **Obbligatorio** | **IHE**                                     | **Affinity Domain**                           |
-|-----------------------------|----------------|------------------|---------------------------------------------|-----------------------------------------------|
-| title                       | string         | NO               | XDSDocumentEntry.title                      | XDSDocumentEntry.title                        |
-| formatCode                  | string         | SI               | XDSDocumentEntry.formatCode                 | XDSDocumentEntry.formatCode                   |
-| confidentialityCode         | string         | SI               | XDSDocumentEntry.confidentialityCode        | XDSDocumentEntry.confidentialityCode          |
-| typeCode                    | string         | SI               | XDSDocumentEntry.typeCode                   | XDSDocumentEntry.typeCode                     |
-| language                    | string         | NO               | XDSDocumentEntry.languageCode               | XDSDocumentEntry.languageCode                 |
-| author.person               | XCN            | SI               | XDSDocumentEntry.author                     | XDSDocumentEntry.author                       |
-| author.institution          | XON            | SI               | XDSDocumentEntry.author                     | XDSDocumentEntry.author                       |
-| author.role                 | string         | SI               | XDSDocumentEntry.author                     | XDSDocumentEntry.author                       |
-| author.specialties          | List\<String\> | NO               | XDSDocumentEntry.author                     | XDSDocumentEntry.author                       |
-| author.telecommunications   | List\<XTN\>    | NO               | XDSDocumentEntry.author                     | XDSDocumentEntry.author                       |
-| creationTime                | DTM            | SI               | XDSDocumentEntry.creationTime               |                                               |
-| referenceIdList             | List\<CXi\>    | NO               | XDSDocumentEntry.referenceIdList            | XDSDocumentEntry.referenceIdList              |
-| patientId                   | CX             | SI               | XDSDocumentEntry.patientId                  |                                               |
-| sourcePatientId             | CX             | SI               | XDSDocumentEntry.sourcePatientId            | XDSDocumentEntry.sourcePatientId              |
-| mimeType                    | string         | SI               | XDSDocumentEntry.mimeType                   | XDSDocumentEntry.mimeType                     |
-| isDigitallySigned           | boolean        | SI               |                                             | XDSDocumentEntry.Slot - documentSigned        |
-| tipologiaStruttura          | string         | SI               | XDSDocumentEntry.healthcareFacilityTypeCode | XDSDocumentEntry.healthcareFacilityTypeCode   |
-| attiCliniciRegoleAccesso    | List\<String\> | NO               | XDSDocumentEntry.eventCodeList              | XDSDocumentEntry.eventCodeList                |
-| identificativoDoc           | EI             | SI               | XDSDocumentEntry.uniqueId                   | XDSDocumentEntry.uniqueId                     |
-| identificativoRep           | OID            | SI               | XDSDocumentEntry.repositoryUniqueId         | XDSDocumentEntry.repositoryUniqueId           |
-| tipoDocumentoLivAlto        | string         | SI               | XDSDocumentEntry.classCode                  | XDSDocumentEntry.classCode                    |
-| assettoOrganizzativo        | string         | SI               | XDSDocumentEntry.practiceSettingCode        | XDSDocumentEntry.practiceSettingCode          |
-| dataInizioPrestazione       | DTM            | NO               | XDSDocumentEntry.serviceStartTime           |                                               |
-| dataFinePrestazione         | DTM            | NO               | XDSDocumentEntry.serviceStopTime            |                                               |
-| conservazioneANorma         | string         | NO               |                                             | XDSDocumentEntry.Slot - Conservazione a norma |
-| tipoAttivitaClinica         | string         | SI               | XDSSubmissionSet.contentTypeCode            | XDSSubmissionSet.contentTypeCode              |
-| identificativoSottomissione | OID            | SI               | XDSSubmissionSet.uniqueId                   | XDSSubmissionSet.uniqueId                     |
-| descriptions                | List\<String\> | NO               |                                             | XDSDocumentEntry.Slot – description           |
-| administrativeRequest       | List\<String\> | SI               |                                             | XDSDocumentEntry.Slot – administrativeRequest |
-| workflowInstanceId          | CXi            | NO               |                                             |  |
+| **Parametri**               | **Formato**    | **Obbligatorio** | **IHE**                                        | **Affinity Domain**                            | **Note**                         |
+|-----------------------------|----------------|------------------|------------------------------------------------|------------------------------------------------|----------------------------------|
+| title                       | string         | NO               | XDSDocumentEntry.title                         | XDSDocumentEntry.title                         |                                  |
+| formatCode                  | string         | SI               | XDSDocumentEntry.formatCode                    | XDSDocumentEntry.formatCode                    |                                  |
+| confidentialityCode         | string         | SI               | XDSDocumentEntry.confidentialityCode           | XDSDocumentEntry.confidentialityCode           |                                  |
+| typeCode                    | string         | SI               | XDSDocumentEntry.typeCode                      | XDSDocumentEntry.typeCode                      |                                  |
+| language                    | string         | NO               | XDSDocumentEntry.languageCode                  | XDSDocumentEntry.languageCode                  |                                  |
+| author.person               | XCN            | SI               | XDSDocumentEntry.author.authorPerson           | XDSDocumentEntry.author.authorPerson           |Compilare sempre cognome e nome   |
+| author.institution          | XON            | SI               | XDSDocumentEntry.author.authorInstitution      | XDSDocumentEntry.author.authorInstitution      |                                  |
+| author.role                 | string         | SI               | XDSDocumentEntry.author.authorRole             | XDSDocumentEntry.author.authorRole             |                                  |
+| author.specialties          | List\<String\> | NO               | XDSDocumentEntry.author.authorSpecialty        | XDSDocumentEntry.author.authorSpecialty        |                                  |
+| author.telecommunications   | List\<XTN\>    | NO               | XDSDocumentEntry.author.authorTelecommunication| XDSDocumentEntry.author.authorTelecommunication|                                  |
+| creationTime                | DTM            | SI               | XDSDocumentEntry.creationTime                  |                                                |                                  |
+| referenceIdList             | List\<CXi\>    | NO               | XDSDocumentEntry.referenceIdList               | XDSDocumentEntry.referenceIdList               |                                  |
+| patientId                   | CX             | SI               | XDSDocumentEntry.patientId                     | XDSDocumentEntry.patientId                     |                                  |
+| sourcePatientId             | CX             | SI               | XDSDocumentEntry.sourcePatientId               | XDSDocumentEntry.sourcePatientId               |                                  |
+| mimeType                    | string         | SI               | XDSDocumentEntry.mimeType                      | XDSDocumentEntry.mimeType                      |                                  |
+| isDigitallySigned           | boolean        | SI               |                                                | XDSDocumentEntry.Slot - documentSigned         |                                  |
+| tipologiaStruttura          | string         | SI               | XDSDocumentEntry.healthcareFacilityTypeCode    | XDSDocumentEntry.healthcareFacilityTypeCode    |                                  |
+| attiCliniciRegoleAccesso    | List\<String\> | NO               | XDSDocumentEntry.eventCodeList                 | XDSDocumentEntry.eventCodeList                 |                                  |
+| identificativoDoc           | EI             | SI               | XDSDocumentEntry.uniqueId                      | XDSDocumentEntry.uniqueId                      |                                  |
+| identificativoRep           | OID            | SI               | XDSDocumentEntry.repositoryUniqueId            | XDSDocumentEntry.repositoryUniqueId            |                                  |
+| tipoDocumentoLivAlto        | string         | SI               | XDSDocumentEntry.classCode                     | XDSDocumentEntry.classCode                     |                                  |
+| assettoOrganizzativo        | string         | SI               | XDSDocumentEntry.practiceSettingCode           | XDSDocumentEntry.practiceSettingCode           |                                  |
+| dataInizioPrestazione       | DTM            | NO               | XDSDocumentEntry.serviceStartTime              |                                                |                                  |
+| dataFinePrestazione         | DTM            | NO               | XDSDocumentEntry.serviceStopTime               |                                                |                                  |
+| conservazioneANorma         | string         | NO               |                                                | XDSDocumentEntry.Slot - Conservazione a norma  |                                  |
+| tipoAttivitaClinica         | string         | SI               | XDSSubmissionSet.contentTypeCode               | XDSSubmissionSet.contentTypeCode               |                                  |
+| identificativoSottomissione | OID            | SI               | XDSSubmissionSet.uniqueId                      | XDSSubmissionSet.uniqueId                      |                                  |
+| descriptions                | List\<String\> | NO               |                                                | XDSDocumentEntry.Slot – description            |                                  |
+| administrativeRequest       | List\<String\> | SI               |                                                | XDSDocumentEntry.Slot – administrativeRequest  |                                  |
+| workflowInstanceId          | CXi            | NO               |                                                |                                                |                                  |
 
 ### Esempio di chiamata
 
@@ -242,7 +242,7 @@ Content-Type: application/json
   "creationTime": "20240221100200",
   "patientId": "PROVAX00X00X000Y^^^&2.16.840.1.113883.2.9.4.3.2&ISO",
   "sourcePatientId": "PROVAX00X00X000Z^^^&2.16.840.1.113883.2.9.4.3.2&ISO",
-  "mimeType": "application/pdf+text/x-cda-r2+xml 2",
+  "mimeType": "application/pdf+text/x-cda-r2+xml",
   "isDigitallySigned": "false",
   "tipologiaStruttura": "Territorio",
   "identificativoDoc": "2.16.840.1.113883.2.9.2.100.4.5^test",
