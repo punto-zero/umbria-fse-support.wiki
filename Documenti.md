@@ -122,8 +122,7 @@ Content-Type: application/json
   "tipoAttivitaClinica": "ERP",
   "identificativoSottomissione": "2.16.840.1.113883.2.9.2.100.4.3.20241212198723",
   "descriptions": [ "019655^Bentelan^2.16.840.1.113883.2.9.6.1.5" ],
-  "administrativeRequest": ["SSN"],
-  "hash": "ABC1234GRTGHAS"
+  "administrativeRequest": ["SSN"]
 }
 
 --PublishFormBoundary
@@ -140,6 +139,12 @@ Content-Type: application/pdf
 Media Type: `application/json`
 
 * **HTTP 201** - La richiesta è stata soddisfatta.
+```
+{
+  traceID: "trace-id-value",
+  spanID: "span-id-value"
+}
+```
 
 ***
 
@@ -268,8 +273,13 @@ Content-Type: application/pdf
 ## Response
 Media Type: `application/json`
 
-* **HTTP 204** - La richiesta è stata soddisfatta.
-
+* **HTTP 200** - La richiesta è stata soddisfatta.
+```
+{
+  traceID: "trace-id-value",
+  spanID: "span-id-value"
+}
+```
 ***
 
 # Cancellazione Documento
@@ -302,7 +312,13 @@ Fse-Version: 2
 </details>
 
 ## Response
-* **HTTP 204** - La richiesta è stata soddisfatta.
+* **HTTP 200** - La richiesta è stata soddisfatta.
+```
+{
+  traceID: "trace-id-value",
+  spanID: "span-id-value"
+}
+```
 * **HTTP 404** - Il documento non esiste.
 
 ***
