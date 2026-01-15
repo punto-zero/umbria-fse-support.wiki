@@ -24,7 +24,7 @@ Le API sono strutturate tramite URL orientati alle risorse, ritornano risorse in
 >
 > Repository ID - Azienda Ospedaliera di Terni: `2.16.840.1.113883.2.9.2.100.4.5.5`
 >
-> Repository ID - Strutture private: `da definire`
+> Repository ID - Strutture private: `2.16.840.1.113883.2.9.2.100.4.5.11`
 
 > [!IMPORTANT]
 > I tipi di dato che vengono utilizzati seguono lo standard HL7 nel formato e le regole dell'Affinity domain Italia per la struttura. Per maggiori informazioni visitare:
