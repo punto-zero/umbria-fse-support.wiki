@@ -72,7 +72,7 @@ Le API sono strutturate tramite URL orientati alle risorse, ritornano risorse in
 </table>
 
 # Autenticazione
-Le API FSE usano il medesimo metodo di auntenticazione definito dalle specifiche nazionali [FSE2.0](https://github.com/ministero-salute/it-fse-support/tree/main/doc/integrazione-gateway#23-note-su-autenticazione-e-token-jwt)
+Le API FSE usano il medesimo metodo di autenticazione definito dalle specifiche nazionali [FSE2.0](https://github.com/ministero-salute/it-fse-support/tree/main/doc/integrazione-gateway#23-note-su-autenticazione-e-token-jwt)
 
 Ogni client quindi dovrà essere in possesso di 2 certificati X.509
 
