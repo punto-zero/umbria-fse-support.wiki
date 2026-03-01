@@ -32,6 +32,11 @@ Pubblica un nuovo documento in uno specifico repository.
 POST /fse/v1/repositories/{repositoryId}/documents
 ```
 
+> [!IMPORTANT]
+> Dopo aver pubblicato un documento è necessario verificare che la transazione si sia completata correttamente utilizzando il servizio:
+>
+> [Recupero stato per workflowinstanceid](#recupero-stato-per-workflowinstanceid)
+
 ## Request
 
 #### Parametri Path
@@ -166,6 +171,12 @@ Sostituisce un documento esistente con quello della richiesta.
 ```
 PUT /fse/v1/repositories/{repositoryId}/documents/{documentId}
 ```
+
+> [!IMPORTANT]
+> Dopo aver sostituito un documento è necessario verificare che la transazione si sia completata correttamente utilizzando il servizio:
+>
+> [Recupero stato per workflowinstanceid](#recupero-stato-per-workflowinstanceid)
+
 
 ## Request
 #### Parametri Path
