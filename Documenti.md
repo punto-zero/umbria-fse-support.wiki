@@ -33,7 +33,7 @@ POST /fse/v1/repositories/{repositoryId}/documents
 ```
 
 > [!IMPORTANT]
-> Dopo aver pubblicato un documento è necessario verificare che la transazione si sia completata correttamente utilizzando il servizio:
+> Dopo aver pubblicato un documento su FSE 2.0 è necessario verificare che la transazione si sia completata correttamente utilizzando il servizio:
 >
 > [Recupero stato per workflowinstanceid](#recupero-stato-per-workflowinstanceid)
 
@@ -173,7 +173,7 @@ PUT /fse/v1/repositories/{repositoryId}/documents/{documentId}
 ```
 
 > [!IMPORTANT]
-> Dopo aver sostituito un documento è necessario verificare che la transazione si sia completata correttamente utilizzando il servizio:
+> Dopo aver sostituito un documento su FSE 2.0 è necessario verificare che la transazione si sia completata correttamente utilizzando il servizio:
 >
 > [Recupero stato per workflowinstanceid](#recupero-stato-per-workflowinstanceid)
 
