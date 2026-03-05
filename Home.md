@@ -44,12 +44,18 @@ Le API sono strutturate tramite URL orientati alle risorse, ritornano risorse in
   </tr>
   <tr>
    <td><strong>DESCRIZIONE</strong></td>
-   <td>Da Affinity Domain, il metadato uniqueId deve essere strutturato nel seguente modo: 2.16.840.1.113883.2.9.2.[REGIONE].4.4^X, dove X rappresenta una specifica istanza di documento presente in regione. Per Regione Umbria il codice istanza X deve essere generato come UUID.
+   <td>Da Affinity Domain, il metadato uniqueId deve essere strutturato nel seguente modo: 2.16.840.1.113883.2.9.2.[REGIONE].4.4^X, dove X rappresenta una specifica istanza di documento presente in regione. Per Regione Umbria il codice istanza X può essere generato in due diversi formati:<br/>
+      <ul>
+         <li>UUID</li>
+         <li>[CODICE_STS11].[IDENTIFICATIVO_DOCUMENTO_STRUTTURA]</li>
+      </ul>
+      Nel caso di utilizzo del secondo formato è in carico alla struttura inviante garantire l'univocità dell'identificativo del documento.
 </td>
   </tr>
   <tr>
    <td><strong>ESEMPIO</strong></td>
-   <td>2.16.840.1.113883.2.9.2.100.4.4^9910967b-984d-4275-a7d2-0aeb7e0a37db</td>
+   <td>2.16.840.1.113883.2.9.2.100.4.4^9910967b-984d-4275-a7d2-0aeb7e0a37db<br/>
+   2.16.840.1.113883.2.9.2.100.4.4^100202123456.12345678901234567890</td>
   </tr>
 </table>
 <table>
