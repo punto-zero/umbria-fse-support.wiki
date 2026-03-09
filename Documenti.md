@@ -36,6 +36,8 @@ POST /fse/v1/repositories/{repositoryId}/documents
 > Dopo aver pubblicato un documento su FSE 2.0 è necessario verificare che la transazione si sia completata correttamente utilizzando il servizio:
 >
 > [Recupero stato per workflowinstanceid](#recupero-stato-per-workflowinstanceid)
+>
+> All'interno della risposta JSON, è necessario navigare l'array events e individuare l'oggetto che presenta la proprietà "eventType": "SEND_TO_INI". Per > tale oggetto, il valore del campo "eventStatus" deve essere tassativamente uguale a "SUCCESS".
 
 ## Request
 
@@ -176,6 +178,8 @@ PUT /fse/v1/repositories/{repositoryId}/documents/{documentId}
 > Dopo aver sostituito un documento su FSE 2.0 è necessario verificare che la transazione si sia completata correttamente utilizzando il servizio:
 >
 > [Recupero stato per workflowinstanceid](#recupero-stato-per-workflowinstanceid)
+>
+> All'interno della risposta JSON, è necessario navigare l'array events e individuare l'oggetto che presenta la proprietà "eventType": "SEND_TO_INI". Per > tale oggetto, il valore del campo "eventStatus" deve essere tassativamente uguale a "SUCCESS".
 
 
 ## Request
@@ -299,6 +303,13 @@ Elimina il documento e il relativo indice.
 ```
 DELETE /fse/v1/repositories/{repository}/documents/{documentId}
 ```
+
+> [!IMPORTANT]
+> Dopo aver sostituito un documento su FSE 2.0 è necessario verificare che la transazione si sia completata correttamente utilizzando il servizio:
+>
+> [Recupero stato per workflowinstanceid](#recupero-stato-per-workflowinstanceid)
+>
+> All'interno della risposta JSON, è necessario navigare l'array events e individuare l'oggetto che presenta la proprietà "eventType": "INI_DELETE". Per > tale oggetto, il valore del campo "eventStatus" deve essere tassativamente uguale a "SUCCESS".
 
 ## Request
 #### Parametri Path
