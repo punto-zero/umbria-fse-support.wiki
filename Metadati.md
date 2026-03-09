@@ -14,7 +14,7 @@ PATCH /fse/v1/documents/{documentId}/metadata
 >
 > [Recupero stato per workflowinstanceid](#recupero-stato-per-workflowinstanceid)
 >
-> All'interno della risposta JSON, è necessario navigare l'array events e individuare l'oggetto che presenta la proprietà "eventType": "INI_UPDATE". Per > tale oggetto, il valore del campo "eventStatus" deve essere tassativamente uguale a "SUCCESS".
+> All'interno della risposta JSON, è necessario navigare l'array events e individuare l'oggetto che presenta la proprietà "eventType": "INI_UPDATE". Per tale oggetto, il valore del campo "eventStatus" deve essere tassativamente uguale a "SUCCESS".
 
 
 > [!IMPORTANT]
