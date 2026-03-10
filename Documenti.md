@@ -1,3 +1,5 @@
+
+***
 Questa sezione copre tutti gli endpoint relativi alla creazione, al recupero e alla sostituzione dei documenti sanitari.
 
 # Validazione Documento
@@ -17,17 +19,17 @@ POST /fse/v1/documents/validation
 ***
 
 # Pubblicazione Documento
-Pubblica un nuovo documento. `Il nuovo documento non viene registrato nel repository.`
+Pubblica un nuovo documento (_**utilizzabile esclusivamente dai repository delle strutture pubbliche**_). `Il nuovo documento non viene registrato nel repository.`
 ```
 POST /fse/v1/documents
 ```
 
-Valida e Pubblica un nuovo documento. `Il nuovo documento non viene registrato nel repository.`
+Valida e Pubblica un nuovo documento (_**utilizzabile esclusivamente dai repository delle strutture pubbliche**_). `Il nuovo documento non viene registrato nel repository.`
 ```
 POST /fse/v1/documents/validate-and-create
 ```
 
-Pubblica un nuovo documento in uno specifico repository.
+Pubblica un nuovo documento in uno specifico repository (_**utilizzabile dalle strutture pubbliche e private**_).
 ```
 POST /fse/v1/repositories/{repositoryId}/documents
 ```
@@ -55,7 +57,7 @@ POST /fse/v1/repositories/{repositoryId}/documents
 | requestBody | application/json | Metadati del documento |
 | file        | application/pdf  | Documento clinico      |
 
-<details>
+<details open>
 <summary>Dettaglio</summary>
 
 ### requestBody
@@ -157,19 +159,19 @@ Media Type: `application/json`
 
 # Sostituzione Documento
 
-Sostituisce un documento esistente con quello della richiesta.
+Sostituisce un documento esistente con quello della richiesta (_**utilizzabile esclusivamente dai repository delle strutture pubbliche**_).
 `Il nuovo documento non viene registrato nel repository.`
 ```
 PUT /fse/v1/documents/{documentId}
 ```
 
-Valida e Sostituisce un documento esistente con quello della richiesta.
+Valida e Sostituisce un documento esistente con quello della richiesta (_**utilizzabile esclusivamente dai repository delle strutture pubbliche**_).
 `Il nuovo documento non viene registrato nel repository.`
 ```
 POST /fse/v1/documents/{documentId}/validate-and-replace
 ```
 
-Sostituisce un documento esistente con quello della richiesta.
+Sostituisce un documento esistente con quello della richiesta (_**utilizzabile dalle strutture pubbliche e private**_).
 ```
 PUT /fse/v1/repositories/{repositoryId}/documents/{documentId}
 ```
@@ -198,7 +200,7 @@ PUT /fse/v1/repositories/{repositoryId}/documents/{documentId}
 | requestBody | application/json | Metadati del documento |
 | file        | application/pdf  | Documento clinico      |
 
-<details>
+<details open>
 <summary>Dettaglio</summary>
 
 ### requestBody
@@ -319,7 +321,7 @@ DELETE /fse/v1/repositories/{repository}/documents/{documentId}
 #### Parametri Header
 * `Fse-Version`: 1/2
 
-<details>
+<details open>
 <summary>Dettaglio</summary>
 
 ### Esempio di chiamata
@@ -364,7 +366,7 @@ GET /fse/v1/repositories/{repositoryId}/documents/{documentId}
 #### Parametri Query
 * `format=PDF`: se presente viene forzata la conversione del documento nel formato PDF
 
-<details>
+<details open>
 <summary>Dettaglio</summary>
 
 ### Esempio di chiamata
@@ -393,3 +395,5 @@ GET /fse/v1/workflows/{workflowInstanceId}/status
 ```
 
 [Dettaglio](https://github.com/ministero-salute/it-fse-support/tree/main/doc/integrazione-gateway#10-servizio-di-recupero-stato-transazione-per-workflowinstanceid)
+
+***
