@@ -53,7 +53,7 @@ PATCH /fse/v1/documents/{documentId}/metadata
 ### Esempio di chiamata
 
 ```
-PUT {{base-url}}/fse/v1/documents/2.16.840.1.113883.2.9.2.100.4.4^test/metadata
+PATCH {{base-url}}/fse/v1/documents/2.16.840.1.113883.2.9.2.100.4.4^test/metadata
 Content-Type: application/json
 Authorization: Bearer {{updateToken.authorization}}
 FSE-JWT-Signature: {{updateToken.signature}}
