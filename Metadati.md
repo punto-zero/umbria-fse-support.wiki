@@ -32,7 +32,7 @@ PATCH /fse/v1/documents/{documentId}/metadata
 #### Body
 `application/json`
 
-<details>
+<details open>
 <summary>Dettaglio</summary>
 
 | **Parametri**               | **Formato**    | **Obbligatorio** | **IHE**                                     | **Affinity Domain**                           |
@@ -92,7 +92,7 @@ DELETE /fse/v1/documents/{documentId}/metadata
 #### Parametri Header
 * `Fse-Version`: 1/2
 
-<details>
+<details open>
 <summary>Dettaglio</summary>
 
 ### Esempio di chiamata
@@ -133,7 +133,7 @@ GET /fse/v1/documents/metadata
 #### Parametri Query
 * Filtro IHE ITI-18 della query selezionata. Se il filtro consente più valori, allora questi vanno separati dal carattere pipe `|`
 
-<details>
+<details open>
 <summary>Dettaglio</summary>
 
 ### Esempio di chiamata FindDocuments
@@ -152,7 +152,7 @@ Authorization: Bearer {{auth-token}}
 ## Response
 * **HTTP 200** - La richiesta è andata a buon fine 
 
-<details>
+<details open>
 <summary>Dettaglio</summary>
 
 JSON-schema
