@@ -77,6 +77,12 @@ Le API sono strutturate tramite URL orientati alle risorse, ritornano risorse in
   </tr>
 </table>
 
+# Assistiti di test
+In ambiente di test devono essere utilizzati i seguenti codici fiscali:
+
+* CRSMRM80A01G478X
+* CRSMRD80A41G478S
+
 # Autenticazione
 Le API FSE usano il medesimo metodo di autenticazione definito dalle specifiche nazionali [FSE2.0](https://github.com/ministero-salute/it-fse-support/tree/main/doc/integrazione-gateway#23-note-su-autenticazione-e-token-jwt)
 
