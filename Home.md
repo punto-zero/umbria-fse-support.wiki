@@ -91,6 +91,13 @@ Ogni client quindi dovrà essere in possesso di 2 certificati X.509
 1. **autenticazione** - Certificato client utilizzato per MTLS
 2. **firma** - Certificato utilizzato per la firma dei 2 token presenti in header
 
+> [!IMPORTANT]
+> Il middleware regionale è configurato con la modalità [trasporto regionale, firma produttore](https://github.com/ministero-salute/it-fse-support/tree/main/doc/middleware-regionale#21-caso-1-trasporto-regionale-firma-produttore) quindi i token vengono inoltrati al gateway nazionale senza subire trasformazioni. E' pertanto necessario che i token JWT siano esattamente come previsto dal gateway nazionale; in particolare il claim audience deve assumere i seguenti valori:
+>
+> **test** https://modipa-val.fse.salute.gov.it/govway/rest/in/FSE/gateway/v1
+>
+> **produzione** https://modipa.fse.salute.gov.it/govway/rest/in/FSE/gateway/v1
+
 ## Token JWT
 Per la loro struttura e definizione rimandiamo alle [specifiche nazionali](https://github.com/ministero-salute/it-fse-support/tree/main/doc/integrazione-gateway#131-campi-contenuti-nei-jwt).
 
