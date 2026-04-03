@@ -14,13 +14,19 @@ PATCH /fse/v1/documents/{documentId}/metadata
 >
 > [Recupero stato per workflowinstanceid](#recupero-stato-per-workflowinstanceid)
 >
-> All'interno della risposta JSON, è necessario navigare l'array events e individuare l'oggetto che presenta la proprietà "eventType": "INI_UPDATE". Per tale oggetto, il valore del campo "eventStatus" deve essere tassativamente uguale a "SUCCESS".
+> All'interno della risposta JSON, è necessario navigare l'array events e individuare l'oggetto che presenta la proprietà *eventType*: *INI_UPDATE*. Per tale oggetto, il valore del campo *eventStatus* deve essere tassativamente uguale a *SUCCESS*.
 
 
 > [!IMPORTANT]
-> Il claim "purposeOfUse" nel token FSE-JWT-Signature deve essere valorizzato con:
-> "ACCESS UPDATE" nel caso si stia modificando anche una policy di accesso (ad esempio nel caso di oscuramento o deoscuramento del documento)
-> "UPDATE" negli altri casi
+> L'aggiornamento metadati può essere eseguito solo dall'autore del documento ed è necessario valorizzare nel token FSE-JWT-Signature il claim *use_subject_as_author* a *true*
+
+
+> [!IMPORTANT]
+> Il claim *purposeOfUse* nel token FSE-JWT-Signature deve essere valorizzato con:
+>
+> *ACCESS UPDATE* nel caso si stia modificando anche una policy di accesso (ad esempio nel caso di oscuramento o deoscuramento del documento)
+>
+> *UPDATE* negli altri casi
 
 ## Request
 #### Parametri Path
