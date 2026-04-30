@@ -394,6 +394,6 @@ Recupera lo stato di una operazione eseguita su un documento in base al `Workflo
 GET /fse/v1/workflows/{workflowInstanceId}/status
 ```
 
-[Dettaglio](https://github.com/ministero-salute/it-fse-support/tree/main/doc/integrazione-gateway#10-servizio-di-recupero-stato-transazione-per-workflowinstanceid)
+[Dettaglio](https://github.com/ministero-salute/it-fse-support/tree/main/doc/integrazione-gateway#114-modalit%C3%A0-pull)
 
 ***
