@@ -68,7 +68,7 @@ Le API sono strutturate tramite URL orientati alle risorse, ritornano risorse in
   </tr>
   <tr>
    <td><strong>DESCRIZIONE</strong></td>
-   <td>Metadato che rappresenta l’identificativo univoco dell’oggetto XDSSubmissionSet. Da Affinity Domain deve essere strutturato nel seguente modo: 2.16.840.1.113883.2.9.2.[REGIONE oppure INI].4.3.X, dove X rappresenta una specifica istanza di XDSSubmissionSet. Per Regione Umbria il codice istanza X deve essere generato secondo il formato: TIMESTAMP_MILLISECONDI.RANDOM_6_CIFRE Per ottenere un OID valido ciascuna porzione di OID (sezione tra due punti) può valere "0" ma se composto da più cifre non può iniziare con "0" quindi il numero random va generato tra 100000 e 999999.
+   <td>Metadato che rappresenta l’identificativo univoco dell’oggetto XDSSubmissionSet. Da Affinity Domain deve essere strutturato nel seguente modo: 2.16.840.1.113883.2.9.2.[REGIONE oppure INI].4.3.X, dove X rappresenta una specifica istanza di XDSSubmissionSet. Per Regione Umbria il codice istanza X deve essere generato secondo il formato: TIMESTAMP_MILLISECONDI.RANDOM_6_CIFRE Per ottenere un OID valido ciascuna porzione di OID (sezione tra due punti) può valere "0" ma se composto da più cifre non può iniziare con "0" quindi il numero random va generato tra 100000 e 999999. Il timespamp deve essere indicato nel formato yyyyMMddHHmmssSSS (sintassi Java) come da esempio
 </td>
   </tr>
   <tr>
