@@ -33,49 +33,49 @@ Le API sono strutturate tramite URL orientati alle risorse, ritornano risorse in
 > * [Affinity Domain Italia 2.6.1](https://www.fascicolosanitario.gov.it/sites/default/files/public/media/AffinityDomainItalia_v2.6.1.pdf)
 >
 > Con l'eccezione dei seguenti valori che devono rispettare la specifica regionale
-
-<table>
-  <tr>
-   <td colspan="2" ><strong>IDENTIFICATIVO DOCUMENTO</strong></td>
-  </tr>
-  <tr>
-   <td><strong>PARAMETRO</strong></td>
-   <td><code>identificativoDoc</code></td>
-  </tr>
-  <tr>
-   <td><strong>DESCRIZIONE</strong></td>
-   <td>Da Affinity Domain, il metadato uniqueId deve essere strutturato nel seguente modo: 2.16.840.1.113883.2.9.2.[REGIONE].4.4^X, dove X rappresenta una specifica istanza di documento presente in regione. Per Regione Umbria il codice istanza X può essere generato in due diversi formati:<br/>
-      <ul>
-         <li>UUID</li>
-         <li>[CODICE_STRUTTURA].[IDENTIFICATIVO_DOCUMENTO_STRUTTURA]</li>
-      </ul>
-      Nel caso di utilizzo del secondo formato è in carico alla struttura inviante garantire l'univocità dell'identificativo del documento. Il codice struttura utilizzato deve essere compilato come da Affinity Domain Italia.
-</td>
-  </tr>
-  <tr>
-   <td><strong>ESEMPIO</strong></td>
-   <td>2.16.840.1.113883.2.9.2.100.4.4^9910967b-984d-4275-a7d2-0aeb7e0a37db<br/>
-   2.16.840.1.113883.2.9.2.100.4.4^100202123456.12345678901234567890</td>
-  </tr>
-</table>
-<table>
-  <tr>
-   <td colspan="2" ><strong>IDENTIFICATIVO SOTTOMISSIONE</strong></td>
-  </tr>
-  <tr>
-   <td><strong>PARAMETRO</strong></td>
-   <td><code>identificativoSottomissione</code></td>
-  </tr>
-  <tr>
-   <td><strong>DESCRIZIONE</strong></td>
-   <td>Metadato che rappresenta l’identificativo univoco dell’oggetto XDSSubmissionSet. Da Affinity Domain deve essere strutturato nel seguente modo: 2.16.840.1.113883.2.9.2.[REGIONE oppure INI].4.3.X, dove X rappresenta una specifica istanza di XDSSubmissionSet. Per Regione Umbria il codice istanza X deve essere generato secondo il formato: TIMESTAMP_MILLISECONDI.RANDOM_6_CIFRE Per ottenere un OID valido ciascuna porzione di OID (sezione tra due punti) può valere "0" ma se composto da più cifre non può iniziare con "0" quindi il numero random va generato tra 100000 e 999999. Il timespamp deve essere indicato nel formato yyyyMMddHHmmssSSS (sintassi Java) come da esempio
-</td>
-  </tr>
-  <tr>
-   <td><strong>ESEMPIO</strong></td>
-   <td>2.16.840.1.113883.2.9.2.100.4.3.20240923082141123.123456</td>
-  </tr>
-</table>
+> 
+> <table>
+>   <tr>
+>    <td colspan="2" ><strong>IDENTIFICATIVO DOCUMENTO</strong></td>
+>   </tr>
+>   <tr>
+>    <td><strong>PARAMETRO</strong></td>
+>    <td><code>identificativoDoc</code></td>
+>   </tr>
+>   <tr>
+>    <td><strong>DESCRIZIONE</strong></td>
+>    <td>Da Affinity Domain, il metadato uniqueId deve essere strutturato nel seguente modo: 2.16.840.1.113883.2.9.2.[REGIONE].4.4^X, dove X rappresenta una specifica istanza di documento presente in regione. Per Regione Umbria il codice istanza X può essere generato in due diversi formati:<br/>
+>       <ul>
+>          <li>UUID</li>
+>          <li>[CODICE_STRUTTURA].[IDENTIFICATIVO_DOCUMENTO_STRUTTURA]</li>
+>       </ul>
+>       Nel caso di utilizzo del secondo formato è in carico alla struttura inviante garantire l'univocità dell'identificativo del documento. Il codice struttura utilizzato deve essere compilato come da Affinity Domain Italia.
+> </td>
+>   </tr>
+>   <tr>
+>    <td><strong>ESEMPIO</strong></td>
+>    <td>2.16.840.1.113883.2.9.2.100.4.4^9910967b-984d-4275-a7d2-0aeb7e0a37db<br/>
+>    2.16.840.1.113883.2.9.2.100.4.4^100202123456.12345678901234567890</td>
+>   </tr>
+> </table>
+> <table>
+>   <tr>
+>    <td colspan="2" ><strong>IDENTIFICATIVO SOTTOMISSIONE</strong></td>
+>   </tr>
+>   <tr>
+>    <td><strong>PARAMETRO</strong></td>
+>    <td><code>identificativoSottomissione</code></td>
+>   </tr>
+>   <tr>
+>    <td><strong>DESCRIZIONE</strong></td>
+>    <td>Metadato che rappresenta l’identificativo univoco dell’oggetto XDSSubmissionSet. Da Affinity Domain deve essere strutturato nel seguente modo: 2.16.840.1.113883.2.9.2.[REGIONE oppure INI].4.3.X, dove X rappresenta una specifica istanza di XDSSubmissionSet. Per Regione Umbria il codice istanza X deve essere generato secondo il formato: TIMESTAMP_MILLISECONDI.RANDOM_6_CIFRE Per ottenere un OID valido ciascuna porzione di OID (sezione tra due punti) può valere "0" ma se composto da più cifre non può iniziare con "0" quindi il numero random va generato tra 100000 e 999999. Il timespamp deve essere indicato nel formato yyyyMMddHHmmssSSS (sintassi Java) come da esempio
+> </td>
+>   </tr>
+>   <tr>
+>    <td><strong>ESEMPIO</strong></td>
+>    <td>2.16.840.1.113883.2.9.2.100.4.3.20240923082141123.123456</td>
+>   </tr>
+> </table>
 
 # Assistiti di test
 In ambiente di test devono essere utilizzati i seguenti codici fiscali:
